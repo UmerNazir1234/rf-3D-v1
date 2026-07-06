@@ -5,10 +5,10 @@ const mongoSanitize = require("express-mongo-sanitize");
 const cors = require("cors");
 const path = require("path");
 
-const authRoute = require("./routes/auth");
-const userRoute = require("./routes/user");
-const ravenRoute = require("./routes/raven");
-const assetsRoute = require("./routes/assets");
+const authRoute = require("../routes/auth");
+const userRoute = require("../routes/user");
+const ravenRoute = require("../routes/raven");
+const assetsRoute = require("../routes/assets");
 
 const app = express();
 
@@ -59,11 +59,11 @@ app.use("/api/assets", assetsRoute);
 // ======================
 
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "client", "build")));
+  app.use(express.static(path.join(__dirname, "..", "client", "build")));
 
   app.get("*", (req, res) => {
     res.sendFile(
-      path.resolve(__dirname, "client", "build", "index.html")
+      path.resolve(__dirname, "..", "client", "build", "index.html")
     );
   });
 }
