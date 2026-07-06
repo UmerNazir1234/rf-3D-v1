@@ -1,0 +1,434 @@
+@import "_variables";
+
+.new-label {
+  margin-left: 5px;
+  border-radius: 100px;
+  padding: 0 5px;
+  background: $color-primary-2;
+  color: $color-white;
+  font-family: $ff-secondary;
+  font-size: 10px;
+  line-height: 1.5;
+  /*opacity: 1;*/
+}
+
+.change-initial-view {
+  $self: &;
+  overflow: hidden;
+  height: 36px;
+  width: 152px;
+  border-radius: 36px;
+  border: 1px solid rgba(129, 138, 165, 0.7);
+  background-color: #fff;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out, box-shadow .3s ease-in-out;
+  margin-right: 7px;
+
+  &:hover {
+    border: 1px solid #818AA5;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  &--disabled {
+    border: 1px solid #818AA5;
+  }
+
+  &__text {
+    text-align: center;
+    color: #818AA5;
+    font-family: $ff-secondary;
+    font-size: 14px;
+    flex-grow: 1;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #617BE5;
+    border: 1px solid #485FB9;
+
+    svg {
+      margin-right: 2.6%;
+      margin-top: 1%;
+    }
+
+    #{$self}--disabled & {
+      background-color: #BDBDBD;
+      border: 1px solid #BDBDBD;
+      transition: unset;
+
+      &:hover {
+        border: unset;
+        box-shadow: unset;
+      }
+    }
+  }
+}
+
+.save-btn {
+  $self: &;
+  overflow: hidden;
+  height: 36px;
+  width: 92px;
+  border-radius: 36px;
+  border: 1px solid #254540cc;
+  background-color: #69D3C2;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out, box-shadow .3s ease-in-out;
+  margin-right: 7px;
+
+  &:hover {
+    border: 1px solid #254540;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  &--disabled {
+    border: 1px solid rgba(129, 138, 165, 0.7);
+    background-color: rgb(234, 237, 242);
+    pointer-events: none;
+
+    & .save-btn__text {
+      color: #8d8d8d;
+    }
+  }
+
+  &__text {
+    text-align: center;
+    color: #fff;
+    font-family: $ff-secondary;
+    font-size: 14px;
+    flex-grow: 1;
+  }
+}
+
+
+// override the viewer-theme styling
+.viewer__main__header .change-logo [data-tippy-root] {
+  width: auto;
+  max-width: unset;
+
+  .tippy-box {
+    height: auto;
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    padding: 2px 6px;
+  }
+}
+
+.raven_protection {
+  &__wrapper {
+    width: 93px;
+    height: 36px;
+    padding: 1px 2px 1px 1px;
+    border: 1px solid rgba(129, 138, 165, 0.7);
+    border-radius: 18px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    &:hover {
+      border: 1px solid #818AA5;
+      box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -12px;
+      height: 24px;
+      display: none;
+    }
+
+    &--tooltip:before {
+      display: block;
+    }
+  }
+
+  &__toggle {
+    width: 51px;
+    height: 30px;
+    border-radius: 100px;
+    position: relative;
+    margin: 1px;
+    border: 1px solid #EAEDF2;
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-position: center;
+      background-size: cover;
+      background-image: url("data:image/svg+xml,%3Csvg fill='none' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 51 29'%3E%3Cpath fill='url(%23gradient-raven_protection-toggle-1)' d='M0 0h51v28.333H0z'/%3E%3Cdefs%3E%3ClinearGradient id='gradient-raven_protection-toggle-1' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='-1.172' stop-color='%23EAEDF2'%3E%3Canimate attributeName='offset' values='-2; 1' dur='2s' repeatCount='indefinite'/%3E%3C/stop%3E%3Cstop offset='-.672' stop-color='%23fff'%3E%3Canimate attributeName='offset' values='-1.5; 1.5' dur='2s' repeatCount='indefinite'/%3E%3C/stop%3E%3Cstop offset='-.172' stop-color='%23EAEDF2'%3E%3Canimate attributeName='offset' values='-1; 2' dur='2s' repeatCount='indefinite'/%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E");
+      opacity: 0;
+      transition: opacity .3s ease-in-out;
+    }
+
+    &--pending {
+      cursor: not-allowed;
+    }
+
+    &__knob {
+      width: 17px;
+      height: 17px;
+      background-color: $color-white;
+      border-radius: 100%;
+      margin: 5px;
+      transform: translateX(0);
+      transition: transform .3s ease-in-out;
+    }
+
+    &--on {
+      .raven_protection__toggle__knob {
+        transform: translateX(22px);
+      }
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &__info {
+    font-family: $ff-secondary;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 21px;
+    color: #818aa5;
+  }
+
+  &__tooltip {
+    &--input {
+      padding: 6px 0 6px 6px;
+    }
+
+    svg {
+      height: auto;
+      display: block;
+    }
+
+    &--buttons {
+      padding-right: 3px;
+    }
+
+    &--button-cancel {
+      cursor: pointer;
+      margin-top: 4px;
+
+      &:hover svg {
+        fill: #F2994A;
+      }
+
+      svg {
+        width: 8px;
+        fill: rgba(129, 138, 165, 0.7);
+      }
+    }
+
+    &--button-edit {
+      cursor: pointer;
+      margin-bottom: 1px;
+
+      &:hover svg {
+        fill: #69D3C2;
+      }
+
+      svg {
+        width: 12px;
+        fill: rgba(129, 138, 165, 0.7);
+      }
+    }
+
+    &--button-submit {
+      cursor: pointer;
+      margin-bottom: 2px;
+
+      &:hover svg {
+        stroke: #69D3C2;
+      }
+
+      svg {
+        stroke: rgba(129, 138, 165, 0.7);
+      }
+    }
+  }
+}
+
+.raven_protection-icon {
+  margin-left: auto;
+  padding-bottom: 2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  transition: background-color 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+
+  &__svg {
+    width: 18px;
+    height: auto;
+    display: block;
+  }
+}
+
+::v-deep {
+  .tippy-box[data-theme~=light-border] {
+    border: 1px solid #818aa5;
+
+    .tippy-content input {
+      color: #818aa5;
+
+      &::placeholder {
+        color: #818aa5;
+      }
+    }
+  }
+}
+
+
+.tutorials {
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    margin-left: 10px;
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 20px;
+      width: 1px;
+      background: #A7ADC0;
+    }
+  }
+
+  &__btn {
+    font-family: $ff-main;
+    @include btn-reset;
+    color: #818AA5;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: underline;
+    opacity: 0.8;
+    padding: 2px 5px;
+    transition: .3s ease-in-out;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+
+@keyframes blink {
+  0% {
+    opacity: .2;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: .2;
+  }
+}
+
+.saving .saving-dot {
+  animation-name: blink;
+  animation-duration: 1.4s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+
+  &:nth-child(2) {
+    animation-delay: .2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: .4s;
+  }
+}
+
+
+.tutorials {
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    margin-left: 13px;
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 20px;
+      width: 1px;
+      background: #A7ADC0;
+    }
+  }
+
+  &__btn {
+    font-family: $ff-main;
+    @include btn-reset;
+    color: #818AA5;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: underline;
+    opacity: 0.8;
+    padding: 2px 5px;
+    transition: .3s ease-in-out;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+
+.tippy--view-count {
+  .tippy-box {
+    height: auto;
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    padding: 2px 6px;
+  }
+
+  .tippy-content {
+    color: #818AA5;
+  }
+}

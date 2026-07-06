@@ -1,0 +1,180 @@
+// colors
+$color-white: #fff;
+$color-black: #000;
+$color-light-blue: #859BF6;
+$color-sea-wave: #00B9CD;
+$color-primary: #5169DD;
+$color-emphasized-elements: #69D3C2;
+$color-text-low-emphasize: #818AA5;
+$color-text-high-emphasize: #4E5983;
+$color-error: #FFEC7A;
+$color-toast-green: #67CEBD;
+$color-toast-green-2: #69D3C2;
+$color-toast-red: #E56161;
+$color-toast-orange: #FCF8E3;
+$color-toast-border-orange: #FAEBCC;
+$color-toast-soft-blue: #657BE0;
+$color-toast-primary: #5169DD;
+$color-toast-primary-2: #526ADE;
+
+$color-primary-1: #5169DD; // primary
+$color-primary-1-light: #859BF6; // light blue
+$color-primary-1-black: #4E5983; // text high emphasize
+$color-primary-1-white: #E8EFFA;
+$color-primary-2: #69D3C2; // emphasized elements
+$color-primary-2-dark: #00B9CD; // seaWave
+$color-yellow: #FCED89;
+$color-red-accent: #D47967;
+
+// temp dashboard variables
+$white: #fff;
+$light-blue: rgba(78, 89, 131, 0.5);
+$blue: rgba(78, 89, 131, 1);
+$primary: #5169DD;
+$grey: #e9ebef;
+$purple: #617BE5;
+$purple-dark: #4E5983;
+$light-green: #69d3c2;
+$coral: #D47967;
+$light-purple: #EAEDF2;
+$purple-focused: #818AA5;
+// END of temp dashboard variables
+// paths
+$img-path: '/assets/2.0/app/img/';
+$fonts-path: '/assets/2.0/app/fonts/';
+// fonts
+$ff-main: 'Nunito', sans-serif;
+$ff-secondary: 'Lato', sans-serif;
+$ff-domaine: "Domaine Display Narrow", sans-serif;
+$ff-icon: 'Font Awesome 5 Free';
+
+
+
+//mixins
+@mixin small-text {
+    font-size: 14px;
+    color: $color-primary-1-black;
+    font-weight: 600;
+    font-family: $ff-main;
+}
+
+@mixin tiny-text {
+    font-size: 12px;
+    color: $color-primary-1-black;
+    font-weight: 600;
+    font-family: $ff-main;
+}
+
+@mixin body-text {
+    font-family: $ff-secondary;
+    font-size: 16px;
+    line-height: 19px;
+    color: $color-primary-1-black;
+}
+
+@mixin link {
+    color: $color-primary-1-black;
+    cursor: pointer;
+
+    &:hover {
+        color: $color-primary-1;
+    }
+
+    &--active,
+    &--active:hover {
+        cursor: default;
+        color: $color-primary-2-dark;
+    }
+}
+
+@mixin btn-shadow {
+    box-shadow: 0px 7px 20px rgba(0, 0, 0, 0.06);
+
+    &:hover,
+    &--hovered {
+        box-shadow: 0px 7px 20px rgba(0, 0, 0, 0.08);
+    }
+}
+
+@mixin btn-reset {
+    border: 0;
+    background: none;
+    box-shadow: unset;
+
+    &:hover,
+    &:focus {
+        outline: 0;
+        box-shadow: unset;
+    }
+}
+
+@mixin btn-animated {
+    &[data-btn-animated] {
+        overflow: hidden;
+        position: relative;
+
+        [data-btn-animated-text],
+        [data-btn-animated-icon] {
+            transition: transform .3s, opacity .3s;
+            transition-timing-function: ease;
+            display: block;
+        }
+
+        [data-btn-animated-icon] {
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            right: 5px;
+            text-align: center;
+            transform: translateY(-150%);
+            opacity: 0;
+        }
+
+        [data-btn-animated-text] {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        &:hover,
+        &:focus {
+            [data-btn-animated-icon] {
+                transform: translateY(-50%);
+                opacity: 1;
+            }
+
+            [data-btn-animated-text] {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+    }
+}
+
+@mixin input-text-white {
+    font-family: $ff-secondary;
+    font-size: 16px;
+    line-height: 19px;
+    background: $color-white;
+    border: 1px solid #E9EBEF;
+    border-radius: 34px;
+    height: 36px;
+    padding: 0 14px;
+    color: rgba($color-text-low-emphasize, .6);
+    transition: color .3s ease-in-out, border-color .3s ease-in-out;
+
+    &:hover,
+    &:focus {
+        border: 1px solid #818AA5;
+        color: $color-text-low-emphasize;
+    }
+
+    &:focus {
+        outline: 0;
+        box-shadow: unset;
+    }
+
+    &::placeholder {
+        font-size: 16px;
+        color: rgba($color-text-low-emphasize, .6);
+    }
+}

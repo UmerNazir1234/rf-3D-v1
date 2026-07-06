@@ -1,0 +1,36 @@
+{ 
+    "version": 2, 
+    "redirects": [
+        {
+        "source": "/",
+        "destination": "/dashboard",
+        "permanent": true
+        }
+    ],
+    "rewrites": [
+        {
+        "source": "/api/(.*)",
+        "destination": "/api/index.js"
+        },
+        {
+        "source": "/",
+        "destination": "/client/build/index.html"
+        },
+        {
+        "source": "/static/(.*)",
+        "destination": "/client/build/static/$1"
+        },
+        {
+        "source": "/js/(.*)",
+        "destination": "/client/build/js/$1"
+        },
+        {
+        "source": "/css/(.*)",
+        "destination": "/client/build/css/$1"
+        },
+        {
+        "source": "/(.*)",
+        "destination": "/client/build/index.html"
+        }
+    ] 
+}

@@ -1,0 +1,317 @@
+:root {
+  --bs-primary: #your-color-hex;
+  --bs-primary-rgb: 255, 0, 0;
+  --color-rfSecondary: #4e5983;
+  --color-dashboardPrimary: #00b9cd;
+  /* Replace with your RGB values */
+}
+body {
+  font-family: "Nunito", sans-serif !important;
+}
+
+/* navbar */
+
+
+/* end navbar */
+.dashboardTextPrimary {
+  color: var(--color-dashboardPrimary) !important;
+}
+.text-rfsecondary {
+  color: var(--color-rfSecondary) !important;
+}
+
+.font-14 {
+  font-size: 14px !important;
+  line-height: normal !important;
+}
+
+.font-12 {
+  font-size: 12px !important;
+  line-height: normal !important;
+}
+
+.auth__wrapper {
+  position: relative;
+}
+
+.auth__wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../assets/images/auth-pattern.svg") repeat 100% 0;
+  background-size: 700px;
+  opacity: 0.7;
+  /* desired opacity */
+  pointer-events: none;
+  /* allows clicks on content */
+}
+
+.rf-fields:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.rf-input-field {
+  background: #859bf6;
+  border-radius: 50px !important;
+  border-radius: 38px;
+  color: hsla(0, 0%, 100%, 0.7);
+  border: none !important;
+  font-size: 16px;
+  font-weight: 400;
+  height: 44px;
+  line-height: 40px;
+  outline: 0;
+  padding: 0 17px;
+  transition: color 0.3s, border 0.3s;
+  padding-left: 45px !important;
+}
+
+.rf-input-field::placeholder {
+  color: #000 !important;
+  opacity: 0.8 !important;
+}
+
+.rf-fieldicon {
+  background-color: transparent !important;
+  border: none !important;
+  position: absolute;
+  z-index: 4 !important;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.rf-input-field:-webkit-autofill {
+  border: 2px solid transparent;
+}
+
+.rf-input-field:focus {
+  box-shadow: none !important;
+  background: #859bf6;
+  border: 2px solid hsla(0, 0%, 100%, 0.5) !important;
+  color: #fff;
+  z-index: 1 !important;
+  margin: 0 !important;
+}
+
+.rf-FormLabel {
+  position: absolute;
+  top: 50%;
+  left: 48px;
+  font-size: 16px;
+  transform: translateY(-50%);
+  color: hsla(0, 0%, 100%, 0.7);
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 3 !important;
+}
+
+.rf-input-field:focus + .rf-FormLabel,
+.rf-input-field:not(:placeholder-shown) + .rf-FormLabel,
+.rf-input-field:-webkit-autofill + .rf-FormLabel {
+  top: -20px !important;
+  left: 20px !important;
+  color: hsla(0, 0%, 100%, 0.5) !important;
+  transform: translateY(0) !important;
+  font-size: 13px;
+}
+
+.rf-input-field:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #859bf6 inset !important;
+  -webkit-text-fill-color: hsla(0, 0%, 100%, 0.7) !important;
+}
+
+.rf-input-field:focus .rf-fieldicon {
+  z-index: 2 !important;
+}
+
+.rf-input-field::placeholder {
+  color: #fff !important;
+}
+
+.rf-signform {
+  max-width: 432px;
+  width: 100%;
+}
+
+.rf-sigupInner {
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  max-width: 432px;
+  width: 100%;
+}
+
+.rf-footerMade {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.global-footer__copyright {
+  color: rgba(101, 123, 224, 0.5);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.rf-rfarchitects-logo {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center;
+}
+
+/* header */
+.dashboard-nav-list {
+  font-size: 14px;
+  color: var(--color-rfSecondary) !important;
+}
+
+.dashboard-nav-list:hover {
+  color: #5169dd !important;
+}
+
+.dashboard-nav-list:active {
+  color: #5169dd !important;
+}
+
+.info__user-bio__breadcrumbs > span {
+  background-color: rgba(133, 155, 246, 0.1) !important;
+  border-radius: 50px;
+  color: #859bf6;
+  padding: 3px 12px;
+  line-height: normal;
+}
+
+.info__user-bio__breadcrumbs > * {
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.info__bandwidth__wrapper {
+  min-width: 280px;
+}
+@media (max-width: 999px) {
+  .dashboard-menu{
+    max-width: 100% !important;
+} 
+}
+@media (min-width: 768px) {
+  .info__user-bio__wrapper {
+    background: linear-gradient(
+      90deg,
+      rgba(83, 81, 255, 0.075) -1.07%,
+      rgba(237, 240, 255, 0)
+    );
+    border-top-left-radius: 67px;
+    border-bottom-left-radius: 67px;
+  }
+}
+@media (max-width: 767px) {
+  .info__user-bio__wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .info__user-bio__plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rf-planner {
+    font-size: 14px !important;
+  }
+}
+/* endheader */
+/* Dashboard Nav */
+.nav-items-custom {
+  margin: 0 !important;
+}
+.nav-items-custom a {
+  padding: 0 !important;
+  margin-right: 20px;
+  border: 0 !important;
+}
+.cnav-custom {
+  border: 0 !important;
+}
+.dashboard-nav-wrapper {
+  border-bottom: 1px solid #e5e5e5 !important;
+}
+/* end Dashboard Nav */
+/* end bootstrap */
+
+/* Or if you want to override after Bootstrap */
+.text-rfPrimary {
+  color: #69d3c2 !important;
+}
+
+.btn-primary {
+  /* Base Colors */
+  --cui-btn-bg: #69d3c2;
+  --cui-btn-border-color: transparent;
+  --cui-btn-color: #fff;
+
+  /* Hover State */
+  --cui-btn-hover-bg: #69d3c2;
+  --cui-btn-hover-border-color: transparent;
+  --cui-btn-hover-color: #fff;
+
+  /* Active State */
+  --cui-btn-active-bg: #52b8ad;
+  --cui-btn-active-border-color: transparent;
+  --cui-btn-active-color: #fff;
+
+  /* Styling */
+  --cui-btn-border-radius: 50px;
+  --cui-btn-padding-y: 9px;
+
+  /* Remove all borders, outlines, and shadows */
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover Effects - ONLY place where box-shadow appears */
+.btn-primary:hover {
+  background-color: var(--cui-btn-hover-bg) !important;
+  border-color: transparent !important;
+  color: var(--cui-btn-hover-color) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  /* transform: translateY(-1px); */
+  outline: none;
+}
+
+/* Focus State - remove all focus styling */
+.btn-primary:focus,
+.btn-primary.focus {
+  box-shadow: none !important;
+  background-color: var(--cui-btn-bg) !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* Active State */
+.btn-primary:active,
+.btn-primary.active {
+  background-color: var(--cui-btn-active-bg) !important;
+  border: none !important;
+  transform: translateY(0);
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* Disabled State */
+.btn-primary:disabled,
+.btn-primary.disabled {
+  background-color: var(--cui-btn-bg) !important;
+  border: none !important;
+  color: var(--cui-btn-color) !important;
+  opacity: 0.6;
+  box-shadow: none !important;
+  outline: none;
+}

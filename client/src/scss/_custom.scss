@@ -1,0 +1,160 @@
+// Here you can add other styles
+
+body{
+  --p-color-bg-surface-disabled: rgba(0, 0, 0, .05);
+  --p-color-bg-surface-hover: rgba(247, 247, 247, 1);
+  --p-width-050: .125rem;
+  --p-width-1000: 2.5rem;
+  --p-height-1000: 2.5rem;
+  --p-width-1600: 4rem;
+  --p-shadow-border-inset: 0rem 0rem 0rem .0625rem rgba(0, 0, 0, .08) inset;
+}
+
+.viewer__gallery__wrapper--custom {
+  .viewer__gallery__body__inner{
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .gallery__item__card{
+    flex-basis: 33%;
+
+    @media (max-width: 1020px) {
+      flex-basis: 50%;
+    }
+
+    @media (max-width: 700px) {
+      flex-basis: 100%;
+    }
+  }
+
+  .gallery__item{
+    // max-width: 300px;
+    position: relative;
+    overflow: hidden;
+
+    &__inner {
+      position: relative;
+    }
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
+      z-index: 5;
+    }
+
+    &__overlay--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .delete-scene__wrapper {
+      z-index: 20;
+    }
+
+    .delete-scene {
+      z-index: 21;
+    }
+
+    &:hover &__overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &__overlay__top {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      gap: 12px;
+      position: relative;
+    }
+
+    &__overlay__plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    &__overlay__download {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 8px;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      transform: translateY(-6px);
+      z-index: 10;
+    }
+
+    &__overlay__download--visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    &__overlay__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: auto;
+      gap: 12px;
+    }
+
+    &__overlay__count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    &__overlay__share {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    &__overlay__share:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+  }
+}

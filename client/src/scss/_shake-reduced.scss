@@ -1,0 +1,18 @@
+@keyframes shake-reduced {
+    from,
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  
+    33% {
+      transform: translate3d(-10px, 0, 0);
+    }
+  
+    66% {
+      transform: translate3d(10px, 0, 0);
+    }
+  }
+  
+  .shake-reduced {
+    animation-name: shake-reduced;
+  }

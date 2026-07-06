@@ -1,0 +1,75 @@
+
+Error handling:
+1) Unhandled routes app.all("*", (req, res)=> send error)
+
+2) Programming Errors: 
+      2a) failed to connect database
+      2b) request time out
+
+3) Operational Errors: 
+      3a) Using req.body instead of req.query
+      3b) Using await without async
+
+4) StackTrace
+
+
+
+5) Global Error Handler and Error Class:
+      5a) Make AppError Class that extends Error class
+      5b) AppError class receive two parameters message and statusCode
+      5c) Pass message to Error class like super(message)
+      5d) Handle statusCode and status in AppError class 
+
+6) catchAsync
+
+7) mongoose Errors:
+      7a) Invalid ID (CastError)
+      7b) Duplicate ID
+      7c) mongoose validation errors required etc
+
+8) unCaughtException Error
+
+9) REST_FULL API:
+      Should be stateless: no session storage on server
+
+
+10) Authentication:
+      1) //   const newUser = await User.create(req.body); is not a good practice
+      2) const newUser = await User.create({
+                              name: req.body.name,
+                              email: req.body.email,
+                              password: req.body.password,
+                              passwordConfirm: req.body.passwordConfirm
+                              });
+      3) login and signup Should return token
+      4) password Should be saved in encrypted way (hashed password)
+
+11) Dashboard:
+      1) Client folder in root directory contains dashboard code which is a React app.
+      2) On any change in client folder you have to first build the client.
+            i) cd client
+            ii) npm run build
+12) Deploy:
+      1) Build client if there is any changes in client directory.
+      2) Git add .
+      3) Git commit -m "Message"
+      4) Git push heroku master
+
+13) Testing:
+      1) For testing run 'npm run dev' it will start server and dashboard service as well.
+
+12) Possible Scripts:
+    "start:dev": "nodemon server.js",
+    "dev": "concurrently -n 'server,client' -c 'red,green' \"nodemon server.js\" \"npm run client\"",
+    "client": "cd client && npm start",
+    "server": "nodemon server.js",
+    "start:prod": "NODE_ENV=production nodemon server.js",
+    "debug": "ndb server.js",
+    "import:db": "node dev-data/import-dev-data.js --import",
+    "delete:db": "node dev-data/import-dev-data.js --delete",
+
+    "test": "mocha",
+    "build": "npm run postbuild && NODE_ENV=production nodemon server.js",
+    "buildclient": "cd client && npm run build",
+    "installclient": "cd client && npm install",
+    "postbuild": "npm run installclient && npm run buildclient"
