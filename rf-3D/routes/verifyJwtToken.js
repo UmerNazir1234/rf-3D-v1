@@ -13,7 +13,7 @@ async function verifiedFunction(req, res, next) {
     const decoded = jwt.verify(token, process.env.TOKEN_SECRET);
 
     const user = await User.findById(decoded._id);
-    if(!user || user.tokenVersion !== decoded.tokenVersion){
+    if (!user || user.tokenVersion !== decoded.tokenVersion) {
       return res.status(401).send("Invalid token")
     }
 
@@ -30,7 +30,7 @@ function checkAdmin(req, res, next) {
   if (req.user.role === 'admin') {
     return next();
   }
-  return res.status(401).send('Unauthorized');
+  return res.status(403).send('Forbidden');
 }
 
 module.exports = { verifiedFunction, checkAdmin };

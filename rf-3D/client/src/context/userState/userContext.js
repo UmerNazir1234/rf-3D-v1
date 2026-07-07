@@ -7,6 +7,7 @@ import React, {
 import userReducer from './userReducer';
 import * as types from './userActionTypes';
 import mernDashApi from '../../helpers/apiUtils';
+import decode from 'jwt-decode';
 
 const initialUserState = {
   loading: false,
@@ -191,7 +192,15 @@ export const UserProvider = ({ children }) => {
 
     fetchLoggedInUser();
     fetchUsers();
-    fetchUsersByMonth();
+
+    try {
+      const { role } = decode(token);
+      if (role === 'admin') {
+        fetchUsersByMonth();
+      }
+    } catch (error) {
+      console.error('Error decoding token:', error);
+    }
   }, [fetchLoggedInUser, fetchUsers, fetchUsersByMonth]);
 
   return (
