@@ -25,58 +25,24 @@ const AppHeader = () => {
 
   return (
     <CHeader position="sticky" className="mb-4 border-0">
-      <CContainer className="dashboard-menu"> 
-        {/* <CHeaderToggler
-          className="ps-1"
-          onClick={() => dispatch({ type: 'set', sidebarShow: !sidebarShow })}
-        >
-          <CIcon icon={cilMenu} size="lg" />
-        </CHeaderToggler> */}
-        <CImage className="" src={logo} height={40} />
+      <CContainer className="dashboard-menu d-flex align-items-center justify-content-between py-2 w-100">
+        <div className="d-flex align-items-center">
+          <CImage
+            src={logo}
+            className="img-fluid"
+            style={{ maxHeight: '40px', maxWidth: '100%', height: 'auto', objectFit: 'contain' }}
+          />
+        </div>
         <CHeaderBrand className="mx-auto d-none" to="/">
           <h4>Rf Architects</h4>
         </CHeaderBrand>
-        {/* <CHeaderNav className="d-none d-md-flex me-auto">
-          <CNavItem>
-            <CNavLink to="/dashboard" component={NavLink}>
-              Dashboard
-            </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">Users</CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">Settings</CNavLink>
-          </CNavItem>
-        </CHeaderNav> */}
-        <div className="d-flex align-items-center gap-1">
+        <div className="d-flex align-items-center gap-2">
           <TopNav />
-          <CHeaderNav className="d-none">
-            <CNavItem>
-              <CNavLink href="#">
-                <CIcon icon={cilBell} size="lg" />
-              </CNavLink>
-            </CNavItem>
-            <CNavItem>
-              <CNavLink href="#">
-                <CIcon icon={cilList} size="lg" />
-              </CNavLink>
-            </CNavItem>
-            <CNavItem>
-              <CNavLink href="#">
-                <CIcon icon={cilEnvelopeOpen} size="lg" />
-              </CNavLink>
-            </CNavItem>
-          </CHeaderNav>
-          <CHeaderNav className="ms-3">
+          <CHeaderNav className="ms-2">
             <AppHeaderDropdown />
           </CHeaderNav>
         </div>
       </CContainer>
-      {/* <CHeaderDivider /> */}
-      {/* <CContainer>
-        <AppBreadcrumb />
-      </CContainer> */}
     </CHeader>
   );
 };

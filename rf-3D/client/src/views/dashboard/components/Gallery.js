@@ -1,8 +1,10 @@
 import React, { useContext, useEffect, useRef, useState, useTransition } from "react";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "src/context/app/appContext";
+import { CButton, CModal, CModalBody, CModalHeader, CModalTitle, CFormInput } from "@coreui/react";
+import mernDashApi from "src/helpers/apiUtils";
 
-function RenderItem({ item, onDelete }) {
+function RenderItem({ item, onDelete, onShare }) {
   const navigate = useNavigate();  const [isPending, startTransition] = useTransition();  const { setNotification } = useContext(AppContext);
   const [sureDelete, setSureDelete] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -52,17 +54,7 @@ function RenderItem({ item, onDelete }) {
     onDelete(id);
   };
 
-  const handleCopy = (id) => {
-    const link = `${window.location.origin}/embed/${id}`;
-    navigator.clipboard
-      .writeText(link)
-      .then(() => {
-        setNotification(false, "Copied to the Clipboard!");
-      })
-      .catch((err) => {
-        console.error("Failed to copy: ", err);
-      });
-  };
+  // handleCopy has been moved to parent Gallery component for Modal interaction
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -127,7 +119,7 @@ function RenderItem({ item, onDelete }) {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleCopy(item._id);
+                  onShare(item._id);
                 }}
                 title="Share"
               >
@@ -223,24 +215,134 @@ function RenderItem({ item, onDelete }) {
   );
 }
 
-function Gallery({ ravens, onDelete }) {
+function Gallery({ ravens, onDelete, onUpdate }) {
+  const { setNotification } = useContext(AppContext);
+  const [shareModalVisible, setShareModalVisible] = useState(false);
+  const [shareItemId, setShareItemId] = useState(null);
+  const [password, setPassword] = useState("");
+  const [showPasswordInput, setShowPasswordInput] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleCopyLink = (id) => {
+    const link = `${window.location.origin}/embed/${id}`;
+    navigator.clipboard
+      .writeText(link)
+      .then(() => {
+        setNotification(false, "Copied to the Clipboard!");
+      })
+      .catch((err) => {
+        console.error("Failed to copy: ", err);
+      });
+  };
+
+  const handleShareSubmit = async (isProtected) => {
+    if (isProtected) {
+      if (!password) {
+        alert("Please enter a password!");
+        return;
+      }
+      setIsSaving(true);
+      try {
+        await mernDashApi.post(`/api/raven/protect/${shareItemId}`, {
+          isProtected: true,
+          password: password
+        });
+        if (onUpdate) await onUpdate();
+        handleCopyLink(shareItemId);
+        setShareModalVisible(false);
+        setPassword("");
+      } catch (err) {
+        alert(err.response?.data?.message || err.message || "Failed to set password.");
+      } finally {
+        setIsSaving(false);
+      }
+    } else {
+      // Continue without password - explicitly turn off password protection to support clearing
+      setIsSaving(true);
+      try {
+        await mernDashApi.post(`/api/raven/protect/${shareItemId}`, {
+          isProtected: false
+        });
+        if (onUpdate) await onUpdate();
+        handleCopyLink(shareItemId);
+        setShareModalVisible(false);
+        setPassword("");
+      } catch (err) {
+        alert(err.response?.data?.message || err.message || "Failed to clear password.");
+      } finally {
+        setIsSaving(false);
+      }
+    }
+  };
+
   return (
-    <div
-      data-v-16bc3ddf=""
-      className="viewer__gallery__wrapper viewer__gallery__wrapper--custom"
-    >
-      {ravens.length > 0 ? (
-        <div className="h-100">
-          <div className="viewer__gallery__body__inner">
-            {ravens.map((item) => {
-              return <RenderItem key={item._id} onDelete={onDelete} item={item} />;
-            })}
+    <>
+      <div
+        data-v-16bc3ddf=""
+        className="viewer__gallery__wrapper viewer__gallery__wrapper--custom"
+      >
+        {ravens.length > 0 ? (
+          <div className="h-100">
+            <div className="viewer__gallery__body__inner">
+              {ravens.map((item) => {
+                return <RenderItem key={item._id} onDelete={onDelete} item={item} onShare={(id) => {
+                  setShareItemId(id);
+                  setShareModalVisible(true);
+                  setShowPasswordInput(false);
+                  setPassword("");
+                }} />;
+              })}
+            </div>
           </div>
-        </div>
-      ) : (
-        <p style={{ padding: "1rem", textAlign: "center" }}>No items!</p>
-      )}
-    </div>
+        ) : (
+          <p style={{ padding: "1rem", textAlign: "center" }}>No items!</p>
+        )}
+      </div>
+
+      <CModal visible={shareModalVisible} onClose={() => {
+        setShareModalVisible(false);
+        setShowPasswordInput(false);
+        setPassword("");
+      }}>
+        <CModalHeader>
+          <CModalTitle>Share Collection</CModalTitle>
+        </CModalHeader>
+        <CModalBody>
+          {!showPasswordInput ? (
+            <div className="text-center py-3">
+              <h6 className="mb-4">Do you want to protect this shared link with a password?</h6>
+              <div className="d-flex flex-column gap-2 justify-content-center align-items-center">
+                <CButton color="primary" className="w-100 max-w-250 py-2" onClick={() => setShowPasswordInput(true)}>
+                  Yes, Add Password
+                </CButton>
+                <CButton color="secondary" className="w-100 max-w-250 py-2" onClick={() => handleShareSubmit(false)}>
+                  No, Continue Without Password
+                </CButton>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <h6 className="mb-3">Set Password for Share Link</h6>
+              <CFormInput
+                type="password"
+                placeholder="Enter password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mb-3"
+              />
+              <div className="d-flex gap-2 justify-content-end">
+                <CButton color="light" onClick={() => setShowPasswordInput(false)}>
+                  Back
+                </CButton>
+                <CButton color="primary" onClick={() => handleShareSubmit(true)} disabled={isSaving}>
+                  {isSaving ? "Saving..." : "Save & Copy Share Link"}
+                </CButton>
+              </div>
+            </div>
+          )}
+        </CModalBody>
+      </CModal>
+    </>
   );
 }
 

@@ -58,7 +58,16 @@ const ravenSchema = new mongoose.Schema({
             }
         ]
     }
-  ]
+  ],
+  sharePassword: {
+    type: String,
+    default: null,
+    select: false
+  },
+  isPasswordProtected: {
+    type: Boolean,
+    default: false
+  }
 },{timestamps:true});
 
 module.exports = mongoose.model('Raven', ravenSchema);

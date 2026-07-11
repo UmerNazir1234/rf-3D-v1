@@ -236,7 +236,7 @@ const Dashboard = () => {
                 </CButton>
               </CCardHeader>
               <CCardBody style={{ padding: 0 }}>
-                <Gallery ravens={filteredRavens} onDelete={handleDelete} />
+                <Gallery ravens={filteredRavens} onDelete={handleDelete} onUpdate={getRavens} />
               </CCardBody>
             </CCard>
           </CTabPane>

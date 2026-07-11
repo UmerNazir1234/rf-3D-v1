@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Gallery from '../raven/components/Gallery'
 import FullscreenToggle from '../raven/components/FullscreenToggle'
 import CreateHotspotBtn from '../raven/components/CreateHotspotBtn'
@@ -13,26 +13,99 @@ import Logo from './components/Logo'
 function Index() {
     const {id} = useParams()
     const {setNotification,setScenes,changeTitle} = useContext(AppContext)
+    const [isLocked, setIsLocked] = useState(false)
+    const [enteredPassword, setEnteredPassword] = useState("")
+    const [incorrectPassword, setIncorrectPassword] = useState("")
+    const [isLoading, setIsLoading] = useState(true)
+    const [loadedRavenData, setLoadedRavenData] = useState(null)
+
     async function loadRaven(id){
         try {
-
-        const { data } = await mernDashApi.get('/api/raven/'+id)
-        const { raven } = data;
-        if(window.rfa){
-            window.rfa.loadViewer('panorama', raven,'viewer');
-            setScenes(window.rfa.getScenes());
-            changeTitle(raven?.title || '')
-        }
+            const { data } = await mernDashApi.get('/api/raven/'+id)
+            if (data.isPasswordProtected) {
+                setIsLocked(true);
+            } else {
+                setLoadedRavenData(data.raven);
+                setIsLocked(false);
+            }
         } catch (error) {
-        console.log("Error",error)
-        setNotification(true,error.message)
+            console.log("Error",error)
+            setNotification(true,error.message)
+        } finally {
+            setIsLoading(false);
         }
     }
+
+    const handlePasswordSubmit = async () => {
+        setIsLoading(true);
+        setIncorrectPassword("");
+        try {
+            const { data } = await mernDashApi.get('/api/raven/' + id + '?password=' + encodeURIComponent(enteredPassword))
+            if (data.status === false) {
+                setIncorrectPassword(data.message || "Incorrect password. Please try again.");
+            } else {
+                setLoadedRavenData(data.raven);
+                setIsLocked(false);
+            }
+        } catch (error) {
+            console.log("Error", error);
+            setIncorrectPassword(error.response?.data?.message || "Incorrect password. Please try again.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     useEffect(()=>{
         loadRaven(id)
     },[])
 
+    useEffect(() => {
+        if (!isLoading && !isLocked && loadedRavenData) {
+            if (window.rfa) {
+                window.rfa.loadViewer('panorama', loadedRavenData, 'viewer');
+                setScenes(window.rfa.getScenes());
+                changeTitle(loadedRavenData?.title || '');
+            }
+        }
+    }, [isLoading, isLocked, loadedRavenData]);
+
+  if (isLoading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center min-vh-100 bg-dark text-white">
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (isLocked) {
+    return (
+      <div className="d-flex justify-content-center align-items-center min-vh-100 bg-dark text-white p-3">
+        <div className="card bg-secondary text-white p-4 w-100" style={{ maxWidth: '400px', borderRadius: '15px', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <h4 className="text-center mb-3">Protected Shared Link</h4>
+          <p className="text-center text-light mb-4 font-14">This collection is password-protected. Please enter the password to view the content.</p>
+          <div className="mb-3">
+            <input
+              type="password"
+              placeholder="Enter password"
+              className="form-control mb-2"
+              value={enteredPassword}
+              onChange={(e) => setEnteredPassword(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handlePasswordSubmit()}
+              style={{ borderRadius: '8px' }}
+            />
+            {incorrectPassword && (
+              <div className="text-danger small mt-2 text-center">{incorrectPassword}</div>
+            )}
+          </div>
+          <button className="btn btn-primary w-100 py-2" onClick={handlePasswordSubmit}>
+            Unlock Content
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="embed-wrapper view-mode" style={{position:'fixed',top:0,right:0,left:0,bottom:0}}>
@@ -121,7 +194,7 @@ function Index() {
                     </div>
                 </div>
                 {/* <EmptyState/> */}
-                <Gallery/>
+                <Gallery isPublic={true} />
                 <FullscreenToggle/>
                 {/* <CreateHotspotBtn/> */}
                 <Logo/>

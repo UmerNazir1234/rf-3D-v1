@@ -102,6 +102,11 @@ function ViewerAside() {
                                             <div className="simplebar-content-wrapper" style={{ height: '100%', overflow: 'hidden scroll' }}>
                                                 <div className="simplebar-content" style={{ padding: '0px' }}>
                                                     <div className="viewer__gallery__body__inner">
+                                                        <div className="viewer__gallery__add-mobile">
+                                                            <button type="button" className="viewer__gallery__add-mobile__button" onClick={() => setShowModal(true)}>
+                                                                <span className="viewer__gallery__add-mobile__icon">+</span>
+                                                            </button>
+                                                        </div>
                                                         <div className="smooth-dnd-container vertical">
                                                             {scenes.map((scene) => {
                                                                 return <Scene scene={scene} />

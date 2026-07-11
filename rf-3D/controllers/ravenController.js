@@ -4,12 +4,78 @@ const { normalizeScenesForPersistence } = require('../helpers/ravenWorkflow');
 
 const getRaven = async function(req,res){
     const {id} = req.params;
+    const {password} = req.query;
     try{
-        const raven = await RavenModel.findById(id)
+        const raven = await RavenModel.findById(id).select('+sharePassword');
+        if (!raven) {
+            return res.status(404).json({ status: false, message: "Raven not found" });
+        }
 
-        return res.json({ status:true, raven });
+        let isOwner = false;
+        const authHeader = req.headers.authorization;
+        const token = authHeader && authHeader.split(' ')[1];
+        if (token) {
+            try {
+                const jwt = require('jsonwebtoken');
+                const decoded = jwt.verify(token, process.env.TOKEN_SECRET);
+                const User = require('../models/User');
+                const user = await User.findById(decoded._id);
+                if (user && user.tokenVersion === decoded.tokenVersion) {
+                    isOwner = true;
+                }
+            } catch (e) {
+                // Ignore invalid tokens for public view
+            }
+        }
+
+        if (raven.isPasswordProtected && !isOwner) {
+            if (!password) {
+                return res.json({
+                    status: true,
+                    isPasswordProtected: true,
+                    raven: {
+                        _id: raven._id,
+                        title: raven.title,
+                        isPasswordProtected: true
+                    }
+                });
+            }
+            const bcrypt = require('bcryptjs');
+            const match = await bcrypt.compare(password, raven.sharePassword);
+            if (!match) {
+                return res.status(200).json({ status: false, incorrectPassword: true, message: "Incorrect password. Please try again." });
+            }
+        }
+
+        const ravenObj = raven.toObject();
+        delete ravenObj.sharePassword;
+        return res.json({ status:true, raven: ravenObj });
     } catch (err) {
         return res.status(400).json({ status:false, message: err.message });
+    }
+}
+
+const protectRaven = async function(req, res) {
+    const { id } = req.params;
+    const { password, isProtected } = req.body;
+    try {
+        const updateFields = {};
+        if (isProtected) {
+            if (!password) {
+                return res.status(400).json({ status: false, message: "Password is required" });
+            }
+            const bcrypt = require('bcryptjs');
+            const salt = await bcrypt.genSalt(10);
+            updateFields.sharePassword = await bcrypt.hash(password, salt);
+            updateFields.isPasswordProtected = true;
+        } else {
+            updateFields.sharePassword = null;
+            updateFields.isPasswordProtected = false;
+        }
+        const raven = await RavenModel.findByIdAndUpdate(id, updateFields, { new: true });
+        return res.json({ status: true, raven });
+    } catch (err) {
+        return res.status(400).json({ status: false, message: err.message });
     }
 }
 
@@ -120,5 +186,6 @@ module.exports = {
     getRavens,
     createRaven,
     deleteRaven,
-    addFile
+    addFile,
+    protectRaven
 }

@@ -10,6 +10,60 @@ body{
   --p-shadow-border-inset: 0rem 0rem 0rem .0625rem rgba(0, 0, 0, .08) inset;
 }
 
+/* Mobile/embed overrides: make viewer full-bleed and center the add-scene button */
+@media (max-width: 768px) {
+  .embed-wrapper.view-mode,
+  .view-mode.embed-wrapper {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000;
+  }
+
+  .embed-wrapper.view-mode .viewer,
+  .view-mode .viewer {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  /* Make the mobile add-scene button visible and pill-shaped centered */
+  .viewer__add-scene-mobile-btn {
+    display: flex !important;
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: 18px !important;
+    z-index: 10050 !important;
+    width: calc(100% - 40px) !important;
+    max-width: 420px !important;
+    height: 48px !important;
+    border-radius: 999px !important;
+    background-color: #69D3C2 !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.18) !important;
+    padding: 0 16px !important;
+  }
+
+  .viewer__add-scene-mobile-btn > span.viewer-core__gallery__item__add-icon,
+  .viewer__add-scene-mobile-btn > * {
+    font-size: 24px !important;
+  }
+}
+
 .viewer__gallery__wrapper--custom {
   .viewer__gallery__body__inner{
     display: flex;

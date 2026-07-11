@@ -98,10 +98,10 @@ const AppHeaderDropdown = () => {
           </CBadge>
         </CDropdownItem> */}
 
-        <CDropdownItem className="px-1 font-12 w-auto" onClick={(e) => handlePasswordChange()}>
+        {/* <CDropdownItem className="px-1 font-12 w-auto" onClick={(e) => handlePasswordChange()}>
           <CIcon icon={cilUser} className="me-2" />
           Change Password
-        </CDropdownItem>
+        </CDropdownItem> */}
         <CDropdownItem className="px-1 font-12 w-auto" onClick={(e) => handleLogout()}>
           <CIcon icon={cilLockLocked} className="me-2" />
           Logout

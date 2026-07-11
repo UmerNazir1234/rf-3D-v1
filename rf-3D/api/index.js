@@ -26,7 +26,7 @@ if (!process.env.VERCEL) {
   const port = process.env.PORT || 5000;
   //START SERVER
   server = app.listen(port, () => {
-    console.log(`Ozelu API is listening at http://localhost:${port}`);
+    console.log(`Rf Architects API is listening at http://localhost:${port}`);
   });
 }
 

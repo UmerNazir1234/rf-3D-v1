@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { createRaven, updateRaven, getRaven, getRavens, deleteRaven, addFile } = require('../controllers/ravenController');
+const { createRaven, updateRaven, getRaven, getRavens, deleteRaven, addFile, protectRaven } = require('../controllers/ravenController');
 const {
   verifiedFunction: ensureAuth,
   checkAdmin
@@ -11,6 +11,7 @@ router.get('/all',getRavens)
 .post('/update/:id',updateRaven)
 .delete('/:id',deleteRaven)
 .get('/:id',getRaven)
-.post('/file/add',addFile);
+.post('/file/add',addFile)
+.post('/protect/:id', ensureAuth, protectRaven);
 
 module.exports = router;

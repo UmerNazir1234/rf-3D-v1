@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Gallery from './Gallery'
 import EmptyState from './EmptyState'
 import CreateHotspotBtn from './CreateHotspotBtn'
@@ -7,6 +7,8 @@ import Logo from './Logo'
 import Title from './Title'
 import Compass from './Compass'
 import MapBtn from './MapBtn'
+import AddSceneModel from './AddSceneModel'
+import { uploadFileDirectToR2 } from 'src/helpers/uploadHelper'
 import { AppContext } from 'src/context/app/appContext'
 import ContextMenu from './ContextMenu'
 import SaveBtn from './SaveBtn'
@@ -14,11 +16,47 @@ import { useParams } from 'react-router-dom'
 
 function Viewer() {
     const {id} = useParams()
-    const {changeShowInitialView,changeInitialView,changeSelectedScene,setNotification,state} = useContext(AppContext)
+    const {changeShowInitialView,changeInitialView,changeSelectedScene,setNotification,setScenes,state} = useContext(AppContext)
     const { scenes } = state;
+    const [showModal,setShowModal] = useState(false)
+    const [isUploading,setIsUploading] = useState(false)
+    const [uploadError,setUploadError] = useState('')
 
     const handleInitialView = function(){
         changeShowInitialView(true)
+    }
+
+    const handleSceneAdd = async function (file) {
+        setUploadError('')
+        setIsUploading(true)
+        try {
+            const uploadedFile = await uploadFileDirectToR2(file)
+            const panoramaUrl = uploadedFile?.url
+            if (!panoramaUrl) {
+                throw new Error('The scene upload did not return a valid file URL.')
+            }
+
+            const existingScenes = window.rfa?.getScenes?.() || []
+            if (existingScenes.some((scene) => scene.panorama === panoramaUrl || scene.panoramaId === uploadedFile.id)) {
+                setUploadError('This scene has already been added.')
+                return
+            }
+
+            window.rfa.addScene({
+                panorama: {
+                    url: panoramaUrl,
+                    id: uploadedFile.id
+                },
+                tag: 'map'
+            })
+            setScenes(window.rfa.getScenes())
+            setShowModal(false)
+        } catch (error) {
+            console.error('Upload failed:', error)
+            setUploadError(error?.response?.data?.message || error?.message || 'Upload failed. Make sure the file size and format are correct.')
+        } finally {
+            setIsUploading(false)
+        }
     }
 
     useEffect(()=>{
@@ -60,7 +98,19 @@ function Viewer() {
   }
 
   return (
-    <div className="viewer__main__body">
+    <>
+      <AddSceneModel
+        visible={showModal}
+        setVisible={setShowModal}
+        onChange={handleSceneAdd}
+        progress={0}
+        isSubmitting={isUploading}
+        errorMessage={uploadError}
+      />
+      <div className="viewer__main__body">
+        <button type="button" className="viewer__add-scene-mobile-btn" onClick={() => setShowModal(true)}>
+          +
+        </button>
         <div className="viewer__main__header d-flex align-items-center flex-wrap flex-xl-nowrap">
         <div className="copy-btn d-flex align-items-center justify-content-between" style={{width:'36px'}}>
             {/* <div>
@@ -236,6 +286,7 @@ function Viewer() {
         <div className="viewer__main__footer">
         </div>
     </div>
+    </>
   )
 }
 

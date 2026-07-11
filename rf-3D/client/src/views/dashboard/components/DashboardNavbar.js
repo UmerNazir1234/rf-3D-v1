@@ -13,6 +13,8 @@ import {
   COffcanvasTitle,
   COffcanvasBody,
 } from "@coreui/react";
+import CIcon from "@coreui/icons-react";
+import { cilMenu } from "@coreui/icons";
 
 export const TopNav = () => {
   const [visible, setVisible] = useState(false);
@@ -72,11 +74,13 @@ export const TopNav = () => {
       {/* ------------------------ */}
       {/* MOBILE: HAMBURGER BUTTON */}
       {/* ------------------------ */}
-      <div className="d-flex d-lg-none justify-content-end px-3 py-2 bg-black">
+      <div className="d-flex d-lg-none align-items-center">
         <CNavbarToggler
-          className="text-white"
+          className="border-0 p-1"
           onClick={() => setVisible(true)}
-        />
+        >
+          <CIcon icon={cilMenu} size="lg" />
+        </CNavbarToggler>
       </div>
 
       {/* ------------------------ */}
