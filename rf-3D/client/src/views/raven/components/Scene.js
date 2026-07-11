@@ -30,7 +30,7 @@ function Scene({scene}) {
         if(!isDirty) changeIsDirty(true)
     }
 
-    const persistRaven = async (scenes) => {
+    const persistRaven = async (scenes, successMessage = 'Saved') => {
         if(!state?.id) return;
         try{
             const configs = window.rfa?.viewer?.getConfig?.() || {};
@@ -40,7 +40,7 @@ function Scene({scene}) {
                 scenes: scenes || window.rfa?.getScenes?.() || []
             }
             await mernDashApi.post('/api/raven/update/'+state.id, data)
-            setNotification(false,'Saved')
+            setNotification(false, successMessage)
             changeIsDirty(false)
         }catch(err){
             console.error('Persist raven error',err)
@@ -73,7 +73,7 @@ function Scene({scene}) {
                 setScenes(scenesAfter);
                 changeIsDirty(true)
                 // persist removal
-                await persistRaven(scenesAfter)
+                await persistRaven(scenesAfter, 'Deleted')
         }
 
     const handleSceneChange = function(){

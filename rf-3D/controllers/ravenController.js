@@ -2,10 +2,17 @@ const RavenModel = require('../models/Raven');
 const { handleBusboyUploads } = require('../services/busboy.services');
 const { normalizeScenesForPersistence } = require('../helpers/ravenWorkflow');
 
+const setNoStoreHeaders = (res) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+};
+
 const getRaven = async function(req,res){
     const {id} = req.params;
     const {password} = req.query;
     try{
+        setNoStoreHeaders(res);
         const raven = await RavenModel.findById(id).select('+sharePassword');
         if (!raven) {
             return res.status(404).json({ status: false, message: "Raven not found" });
@@ -59,6 +66,7 @@ const protectRaven = async function(req, res) {
     const { id } = req.params;
     const { password, isProtected } = req.body;
     try {
+        setNoStoreHeaders(res);
         const updateFields = {};
         if (isProtected) {
             if (!password) {

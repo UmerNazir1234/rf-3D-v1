@@ -223,6 +223,13 @@ function Gallery({ ravens, onDelete, onUpdate }) {
   const [showPasswordInput, setShowPasswordInput] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
+  const resetShareModalState = () => {
+    setShareModalVisible(false);
+    setShowPasswordInput(false);
+    setPassword("");
+    setIsSaving(false);
+  };
+
   const handleCopyLink = (id) => {
     const link = `${window.location.origin}/embed/${id}`;
     navigator.clipboard
@@ -299,11 +306,7 @@ function Gallery({ ravens, onDelete, onUpdate }) {
         )}
       </div>
 
-      <CModal visible={shareModalVisible} onClose={() => {
-        setShareModalVisible(false);
-        setShowPasswordInput(false);
-        setPassword("");
-      }}>
+      <CModal visible={shareModalVisible} onClose={resetShareModalState}>
         <CModalHeader>
           <CModalTitle>Share Collection</CModalTitle>
         </CModalHeader>
@@ -312,7 +315,10 @@ function Gallery({ ravens, onDelete, onUpdate }) {
             <div className="text-center py-3">
               <h6 className="mb-4">Do you want to protect this shared link with a password?</h6>
               <div className="d-flex flex-column gap-2 justify-content-center align-items-center">
-                <CButton color="primary" className="w-100 max-w-250 py-2" onClick={() => setShowPasswordInput(true)}>
+                <CButton color="primary" className="w-100 max-w-250 py-2" onClick={() => {
+                  setPassword("");
+                  setShowPasswordInput(true);
+                }}>
                   Yes, Add Password
                 </CButton>
                 <CButton color="secondary" className="w-100 max-w-250 py-2" onClick={() => handleShareSubmit(false)}>
@@ -325,6 +331,8 @@ function Gallery({ ravens, onDelete, onUpdate }) {
               <h6 className="mb-3">Set Password for Share Link</h6>
               <CFormInput
                 type="password"
+                autoComplete="new-password"
+                name="share-password"
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

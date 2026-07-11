@@ -19,9 +19,20 @@ function Index() {
     const [isLoading, setIsLoading] = useState(true)
     const [loadedRavenData, setLoadedRavenData] = useState(null)
 
-    async function loadRaven(id){
+    async function loadRaven(currentId){
+        setEnteredPassword("");
+        setIncorrectPassword("");
+        setLoadedRavenData(null);
+        setIsLocked(false);
+        setIsLoading(true);
         try {
-            const { data } = await mernDashApi.get('/api/raven/'+id)
+            const { data } = await mernDashApi.get(`/api/raven/${currentId}?t=${Date.now()}`, {
+                headers: {
+                    'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+                    Pragma: 'no-cache',
+                    Expires: '0'
+                }
+            })
             if (data.isPasswordProtected) {
                 setIsLocked(true);
             } else {
@@ -37,15 +48,27 @@ function Index() {
     }
 
     const handlePasswordSubmit = async () => {
+        if (!enteredPassword.trim()) {
+            setIncorrectPassword("Please enter a password.");
+            return;
+        }
+
         setIsLoading(true);
         setIncorrectPassword("");
         try {
-            const { data } = await mernDashApi.get('/api/raven/' + id + '?password=' + encodeURIComponent(enteredPassword))
+            const { data } = await mernDashApi.get(`/api/raven/${id}?password=${encodeURIComponent(enteredPassword)}&t=${Date.now()}`, {
+                headers: {
+                    'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+                    Pragma: 'no-cache',
+                    Expires: '0'
+                }
+            })
             if (data.status === false) {
                 setIncorrectPassword(data.message || "Incorrect password. Please try again.");
             } else {
                 setLoadedRavenData(data.raven);
                 setIsLocked(false);
+                setEnteredPassword("");
             }
         } catch (error) {
             console.log("Error", error);
@@ -57,7 +80,7 @@ function Index() {
 
     useEffect(()=>{
         loadRaven(id)
-    },[])
+    },[id])
 
     useEffect(() => {
         if (!isLoading && !isLocked && loadedRavenData) {
@@ -88,6 +111,8 @@ function Index() {
           <div className="mb-3">
             <input
               type="password"
+              autoComplete="new-password"
+              name="shared-raven-password"
               placeholder="Enter password"
               className="form-control mb-2"
               value={enteredPassword}
