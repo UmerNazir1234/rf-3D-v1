@@ -21,8 +21,8 @@ export const UserInfoSection = ({
         // style={{
         //   background:
         //     "linear-gradient(90deg, rgba(83,81,255,.075) -1.07%, rgba(237,240,255,0))",
-        //   borderTopLeftRadius: "67px",
-        //   borderBottomLeftRadius: "67px",
+        //   
+        //   
         // }}
         >
           <div className="info__user-bio__avatar mr-md-3 mb-3 mb-md-0">
