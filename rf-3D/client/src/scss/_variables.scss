@@ -39,6 +39,14 @@ $coral: #D47967;
 $light-purple: #EAEDF2;
 $purple-focused: #818AA5;
 // END of temp dashboard variables
+
+// Fix for postcss-svgo error with CoreUI toggler icons
+$navbar-light-icon-color: rgba(0, 0, 0, 0.5) !default;
+$navbar-dark-icon-color: rgba(255, 255, 255, 0.5) !default;
+
+$navbar-light-toggler-icon-bg: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='#{$navbar-light-icon-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+$navbar-dark-toggler-icon-bg: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='#{$navbar-dark-icon-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+
 // paths
 $img-path: '/assets/2.0/app/img/';
 $fonts-path: '/assets/2.0/app/fonts/';
