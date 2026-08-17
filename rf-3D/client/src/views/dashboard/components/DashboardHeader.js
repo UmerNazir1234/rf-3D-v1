@@ -29,8 +29,8 @@ export const UserInfoSection = ({
             <img
               src={avatar}
               alt={username}
-              className="img-fluid rounded-circle"
-              style={{ height: "125px", width: "125px" }}
+              className="img-fluid rounded-circle shadow-sm"
+              style={{ height: "125px", width: "125px", backgroundColor: 'white', objectFit: 'contain', padding: '4px' }}
             />
           </div>
           <div className="info__user-bio__subscription_info d-flex flex-column justify-content-between">

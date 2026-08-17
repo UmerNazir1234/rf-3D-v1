@@ -17,7 +17,7 @@ import {
 } from "@coreui/react";
 import { AuthContext } from "src/context/auth/AuthContext";
 import checkAdminAuth from "src/helpers/AdminAuth";
-import lady from "../../../assets/images/gangsta.svg";
+import lady from "../../../assets/images/logo1_transparent.png";
 import { CImage } from "@coreui/react";
 import IconLock from "src/components/FormIcons/IconLock";
 import IconUser from "src/components/FormIcons/IconUser";
@@ -97,12 +97,13 @@ const Login = () => {
         <CContainer className="">
           <CRow className="justify-content-center flex-column align-items-center mx-1">
             <CImage
-              className="w-auto"
+              className="w-auto shadow-sm"
               align="start"
               rounded
               src={`${lady}`}
               width={170}
               height={140}
+              style={{ backgroundColor: 'white', objectFit: 'contain', padding: '4px' }}
             />
             <CCol className="rf-signform p-0">
               <CCardGroup>

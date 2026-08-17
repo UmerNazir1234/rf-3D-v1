@@ -8,7 +8,7 @@ import ViewLoader from "src/components/Loaders/ViewLoader";
 import { AppContext } from "src/context/app/appContext";
 import Gallery from "./components/Gallery";
 import { UserInfoSection } from "./components/DashboardHeader";
-import avatar from "src/assets/images/avatar-1.svg";
+import avatar from "src/assets/images/logo1_transparent.png";
 import { UserContext } from "src/context/userState/userContext";
 import {
   CNav,
